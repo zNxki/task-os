@@ -53,10 +53,10 @@ A cyberpunk-themed full-stack task manager built with a clean separation between
 task-os/
 ├── backend/
 │   ├── src/
-│   │   ├── index.ts        # Express app — port 3001
-│   │   ├── routes.ts       # REST API route handlers
-│   │   ├── store.ts        # SQLite layer (prepared statements + transactions)
-│   │   └── types.ts        # Shared TypeScript interfaces
+│   │   ├── index.ts        # Express app — port 3000
+│   │   ├── routes/routes.ts       # REST API route handlers
+│   │   ├── storage/storage.ts        # SQLite layer (prepared statements + transactions)
+│   │   └── types/types.ts        # Shared TypeScript interfaces
 │   ├── data/               # Auto-created — tasks.db lives here
 │   ├── package.json
 │   └── tsconfig.json
@@ -68,7 +68,7 @@ task-os/
     │   ├── App.tsx          # Root component, state, data fetching
     │   ├── main.tsx         # React entry point
     │   ├── index.css        # Global dark theme + all component styles
-    │   ├── types.ts         # Shared types (mirrored from backend)
+    │   ├── types/types.ts         # Shared types (mirrored from backend)
     │   ├── api/
     │   │   └── client.ts    # Typed fetch wrapper for all API calls
     │   └── components/
@@ -76,7 +76,7 @@ task-os/
     │       ├── TodoCard.tsx  # Individual task card
     │       └── TodoForm.tsx  # New task modal
     ├── index.html
-    ├── vite.config.ts       # Dev proxy: /api → localhost:3001
+    ├── vite.config.ts       # Dev proxy: /api → localhost:3000
     ├── package.json
     └── tsconfig.json
 ```
@@ -103,11 +103,11 @@ npm install
 npm run dev
 ```
 
-The server starts on **http://localhost:3001**.  
+The server starts on **http://localhost:3000**.  
 On first run, `backend/data/tasks.db` is created and seeded automatically.
 
 ```
-⚡ TASK-OS Backend running on http://localhost:3001
+⚡ TASK-OS Backend running on http://localhost:3000
 🗄️  SQLite DB → .../backend/data/tasks.db
    ↳ Seeded with sample data
 ```
@@ -128,7 +128,7 @@ Open **http://localhost:5173** in your browser.
 
 ## ✦ API Reference
 
-Base URL: `http://localhost:3001`
+Base URL: `http://localhost:3000`
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -165,17 +165,17 @@ All endpoints return a consistent envelope:
 
 ```bash
 # Create
-curl -s -X POST http://localhost:3001/api/todos \
+curl -s -X POST http://localhost:3000/api/todos \
   -H "Content-Type: application/json" \
   -d '{"title":"Calibrate targeting system","priority":"high","tags":["hardware"]}'
 
 # Update status
-curl -s -X PATCH http://localhost:3001/api/todos/<id> \
+curl -s -X PATCH http://localhost:3000/api/todos/<id> \
   -H "Content-Type: application/json" \
   -d '{"status":"in-progress"}'
 
 # Stats
-curl -s http://localhost:3001/api/todos/stats | jq .
+curl -s http://localhost:3000/api/todos/stats | jq .
 ```
 
 ## ✦ Data Model
